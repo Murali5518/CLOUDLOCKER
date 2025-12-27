@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Personal Cloud Locker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Dashboard</h1>
+            <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+        </header>
+
+        <nav class="dashboard-nav">
+            <button class="tab-btn active" data-tab="phones">Phone Numbers</button>
+            <button class="tab-btn" data-tab="emails">Email Addresses</button>
+            <button class="tab-btn" data-tab="personal-info">Personal Info</button>
+            <button class="tab-btn" data-tab="photos">Photos</button>
+            <button class="tab-btn" data-tab="documents">Documents</button>
+        </nav>
+
+        <main>
+            <!-- Phone Numbers Tab -->
+            <div id="phones-tab" class="tab-content active">
+                <h2>Phone Numbers</h2>
+                <form id="phoneForm" class="add-form">
+                    <input type="text" id="phoneNumber" placeholder="Phone Number" required>
+                    <input type="text" id="phoneLabel" placeholder="Label (e.g., Home, Work)">
+                    <button type="submit" class="btn btn-primary">Add Phone</button>
+                </form>
+                <div id="phonesList" class="items-list"></div>
+            </div>
+
+            <!-- Email Addresses Tab -->
+            <div id="emails-tab" class="tab-content">
+                <h2>Email Addresses</h2>
+                <form id="emailForm" class="add-form">
+                    <input type="email" id="emailAddress" placeholder="Email Address" required>
+                    <input type="text" id="emailLabel" placeholder="Label (e.g., Personal, Work)">
+                    <button type="submit" class="btn btn-primary">Add Email</button>
+                </form>
+                <div id="emailsList" class="items-list"></div>
+            </div>
+
+            <!-- Personal Info Tab -->
+            <div id="personal-info-tab" class="tab-content">
+                <h2>Personal Information</h2>
+                <form id="personalInfoForm" class="add-form">
+                    <input type="text" id="infoKey" placeholder="Key (e.g., Address, ID Number)" required>
+                    <input type="text" id="infoValue" placeholder="Value" required>
+                    <button type="submit" class="btn btn-primary">Add Info</button>
+                </form>
+                <div id="personalInfoList" class="items-list"></div>
+            </div>
+
+            <!-- Photos Tab -->
+            <div id="photos-tab" class="tab-content">
+                <h2>Photos</h2>
+                <form id="photoForm" class="upload-form" enctype="multipart/form-data">
+                    <input type="file" id="photoFile" accept="image/*" required>
+                    <button type="submit" class="btn btn-primary">Upload Photo</button>
+                </form>
+                <div id="photosList" class="files-list"></div>
+            </div>
+
+            <!-- Documents Tab -->
+            <div id="documents-tab" class="tab-content">
+                <h2>Documents</h2>
+                <form id="documentForm" class="upload-form" enctype="multipart/form-data">
+                    <input type="file" id="documentFile" accept=".pdf,.doc,.docx,.txt,.rtf" required>
+                    <button type="submit" class="btn btn-primary">Upload Document</button>
+                </form>
+                <div id="documentsList" class="files-list"></div>
+            </div>
+        </main>
+
+        <div id="message"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
